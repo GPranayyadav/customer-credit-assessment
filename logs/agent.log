@@ -1,0 +1,108 @@
+2026-01-11 17:12:52,277 - WorkflowOrchestrator - [INFO] - ================================================================================
+2026-01-11 17:12:52,277 - WorkflowOrchestrator - [INFO] - === STARTING COMPLETE CUSTOMER CREDIT ASSESSMENT PROCESS ===
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] - ================================================================================
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] - 
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] - Workflow Sequence:
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] -   1. Exposure Aggregator Agent
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] -   2. Risk Scoring Agent
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] -   3. Limit Setter Agent
+2026-01-11 17:12:52,278 - WorkflowOrchestrator - [INFO] -   4. Merger Agent
+2026-01-11 17:12:52,279 - WorkflowOrchestrator - [INFO] -   5. Audit Logger Agent
+2026-01-11 17:12:52,279 - WorkflowOrchestrator - [INFO] - 
+2026-01-11 17:12:52,279 - WorkflowOrchestrator - [INFO] - ================================================================================
+2026-01-11 17:12:52,279 - WorkflowOrchestrator - [INFO] - 
+>>> STAGE 1: EXECUTING EXPOSURE AGGREGATOR AGENT...
+2026-01-11 17:12:52,625 - ExposureAggregator01 - [INFO] - Azure OpenAI initialized successfully
+2026-01-11 17:12:52,625 - ExposureAggregator01 - [INFO] - ============================================================
+2026-01-11 17:12:52,626 - ExposureAggregator01 - [INFO] - === STARTING ExposureAggregator01 ===
+2026-01-11 17:12:52,626 - ExposureAggregator01 - [INFO] - ============================================================
+2026-01-11 17:12:52,626 - ExposureAggregator01 - [INFO] - Perception phase: Loading data sources...
+2026-01-11 17:12:52,626 - ExposureAggregator01 - [INFO] - Loading customer list from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\input\customer_id_list.csv...
+2026-01-11 17:12:52,627 - ExposureAggregator01 - [INFO] - Loading JSON AR extract from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\input\ERP_AR_extract.json...
+2026-01-11 17:12:52,628 - ExposureAggregator01 - [INFO] - Loading CSV AR records from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\input\open_AR_records_sample.csv...
+2026-01-11 17:12:52,629 - ExposureAggregator01 - [INFO] - Successfully loaded all data sources.
+2026-01-11 17:12:52,629 - ExposureAggregator01 - [INFO] - Reasoning phase: Aggregating exposure data...
+2026-01-11 17:12:52,629 - ExposureAggregator01 - [INFO] - Generated report for 10 customers
+2026-01-11 17:12:52,629 - ExposureAggregator01 - [INFO] - Total Exposure: $1,407,216.61
+2026-01-11 17:12:52,630 - ExposureAggregator01 - [INFO] - Average Exposure: $140,721.66
+2026-01-11 17:12:52,630 - ExposureAggregator01 - [INFO] - Action phase: Saving exposure report...
+2026-01-11 17:12:52,631 - ExposureAggregator01 - [INFO] - JSON report saved: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\exposure_report.json
+2026-01-11 17:12:52,632 - ExposureAggregator01 - [INFO] - CSV report saved: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\exposure_report.csv
+2026-01-11 17:12:52,632 - ExposureAggregator01 - [INFO] - Generating AI insights...
+2026-01-11 17:12:59,584 - httpx - [INFO] - HTTP Request: POST https://schoolofagenticaitraining.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2025-01-01-preview "HTTP/1.1 200 OK"
+2026-01-11 17:12:59,593 - ExposureAggregator01 - [INFO] - AI insights saved: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\ai_insights.json
+2026-01-11 17:12:59,593 - ExposureAggregator01 - [INFO] - ============================================================
+2026-01-11 17:12:59,593 - ExposureAggregator01 - [INFO] - === ExposureAggregator01 COMPLETED SUCCESSFULLY ===
+2026-01-11 17:12:59,593 - ExposureAggregator01 - [INFO] - ============================================================
+2026-01-11 17:12:59,593 - WorkflowOrchestrator - [INFO] - >>> STAGE 1: EXPOSURE AGGREGATOR AGENT FINISHED.
+
+2026-01-11 17:12:59,593 - WorkflowOrchestrator - [INFO] - >>> STAGE 2: EXECUTING RISK SCORING AGENT...
+2026-01-11 17:12:59,593 - RiskScoring01 - [INFO] - ============================================================
+2026-01-11 17:12:59,594 - RiskScoring01 - [INFO] - === STARTING RiskScoring01 ===
+2026-01-11 17:12:59,594 - RiskScoring01 - [INFO] - ============================================================
+2026-01-11 17:12:59,594 - RiskScoring01 - [INFO] - Perception phase: Loading data sources...
+2026-01-11 17:12:59,594 - RiskScoring01 - [INFO] - Loading exposure data from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\exposure_report.json...
+2026-01-11 17:12:59,609 - RiskScoring01 - [INFO] - Loading payment history from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\input\payment_history.csv...
+2026-01-11 17:12:59,610 - RiskScoring01 - [INFO] - Loading credit bureau data from c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\input\credit_bureau_api_response.json...
+2026-01-11 17:12:59,610 - RiskScoring01 - [INFO] - Successfully loaded all data sources.
+2026-01-11 17:12:59,610 - RiskScoring01 - [INFO] - Reasoning phase: Calculating risk scores...
+2026-01-11 17:12:59,610 - RiskScoring01 - [INFO] - Processing 10 customers...
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] - Risk scoring complete for 10 customers
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] -   High Risk: 7
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] -   Medium Risk: 3
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] -   Low Risk: 0
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] -   Average Risk Score: 54.20
+2026-01-11 17:12:59,621 - RiskScoring01 - [INFO] - Action phase: Saving risk scores...
+2026-01-11 17:12:59,622 - RiskScoring01 - [INFO] - Risk scores saved: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\risk_score_output.json
+2026-01-11 17:12:59,622 - RiskScoring01 - [INFO] - Total customers processed: 10
+2026-01-11 17:12:59,623 - RiskScoring01 - [INFO] - ============================================================
+2026-01-11 17:12:59,623 - RiskScoring01 - [INFO] - === RiskScoring01 COMPLETED SUCCESSFULLY ===
+2026-01-11 17:12:59,623 - RiskScoring01 - [INFO] - ============================================================
+2026-01-11 17:12:59,623 - WorkflowOrchestrator - [INFO] - >>> STAGE 2: RISK SCORING AGENT FINISHED.
+
+2026-01-11 17:12:59,623 - WorkflowOrchestrator - [INFO] - >>> STAGE 3: EXECUTING LIMIT SETTER AGENT...
+2026-01-11 17:12:59,623 - LimitSetter01 - [INFO] - --- Agent execution started ---
+2026-01-11 17:12:59,623 - LimitSetter01 - [INFO] - Perception phase: Loading data sources...
+2026-01-11 17:12:59,635 - LimitSetter01 - [INFO] - Successfully loaded all data sources.
+2026-01-11 17:12:59,635 - LimitSetter01 - [INFO] - Reasoning phase: Processing 10 customers.
+2026-01-11 17:12:59,635 - LimitSetter01 - [INFO] - Generating summary for CUST1000 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:00,635 - LimitSetter01 - [INFO] - Generating summary for CUST1001 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:01,636 - LimitSetter01 - [INFO] - Generating summary for CUST1002 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:02,637 - LimitSetter01 - [INFO] - Generating summary for CUST1003 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:03,637 - LimitSetter01 - [INFO] - Generating summary for CUST1004 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:04,638 - LimitSetter01 - [INFO] - Generating summary for CUST1005 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:05,639 - LimitSetter01 - [INFO] - Generating summary for CUST1006 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:06,639 - LimitSetter01 - [INFO] - Generating summary for CUST1007 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:07,640 - LimitSetter01 - [INFO] - Generating summary for CUST1008 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:08,640 - LimitSetter01 - [INFO] - Generating summary for CUST1009 using LOCAL generator (Demo Mode)...
+2026-01-11 17:13:09,641 - LimitSetter01 - [INFO] - Action phase: Writing results for 10 customers to output file.
+2026-01-11 17:13:09,642 - LimitSetter01 - [INFO] - Action successful. Output written to 'c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\credit_limit_update.json'.
+2026-01-11 17:13:09,643 - LimitSetter01 - [INFO] - --- Agent execution finished ---
+2026-01-11 17:13:09,643 - WorkflowOrchestrator - [INFO] - >>> STAGE 3: LIMIT SETTER AGENT FINISHED.
+
+2026-01-11 17:13:09,643 - WorkflowOrchestrator - [INFO] - >>> STAGE 4: EXECUTING MERGER AGENT to create unified log...
+2026-01-11 17:13:09,643 - MergerAgent01 - [INFO] - --- Agent execution started ---
+2026-01-11 17:13:09,643 - MergerAgent01 - [INFO] - Simulating upstream agents by merging their outputs...
+2026-01-11 17:13:09,666 - MergerAgent01 - [INFO] - Action successful. Unified log file created/updated at 'c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\all_agents_logs.json'.
+2026-01-11 17:13:09,666 - MergerAgent01 - [INFO] - --- Agent execution finished ---
+2026-01-11 17:13:09,666 - WorkflowOrchestrator - [INFO] - >>> STAGE 4: MERGER AGENT FINISHED.
+
+2026-01-11 17:13:09,666 - WorkflowOrchestrator - [INFO] - >>> STAGE 5: EXECUTING AUDIT LOGGER AGENT...
+2026-01-11 17:13:09,666 - AuditLogger01 - [INFO] - --- Agent execution started ---
+2026-01-11 17:13:09,682 - AuditLogger01 - [INFO] - Action successful. Audit trails for 10 workflows written to 'c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\audit_trail.json'.
+2026-01-11 17:13:09,682 - AuditLogger01 - [INFO] - --- Agent execution finished ---
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - >>> STAGE 5: AUDIT LOGGER AGENT FINISHED.
+
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - ================================================================================
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - === WORKFLOW FINISHED. ALL STAGES EXECUTED SUCCESSFULLY ===
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - ================================================================================
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - 
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - Output Files:
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - Exposure Report: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\exposure_report.json
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - Risk Scores: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\risk_score_output.json
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - Credit Limits: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\credit_limit_update.json
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - Unified Log: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\all_agents_logs.json
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - Audit Trail: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\data\output\audit_trail.json
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] -   - System Log: c:\Users\golla.pranay\Desktop\CreditAssessment\final\customer-credit-assessment-github\logs\agent.log
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - 
+2026-01-11 17:13:09,683 - WorkflowOrchestrator - [INFO] - ================================================================================
